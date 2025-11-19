@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+</header>
+
+
+<section class="section">
+<h2 id="about_title" style="color:gold">Biz haqimizda</h2>
+<p id="about_text">HalolHisob — ishonchli va qulay hisob-kitob xizmatlari.</p>
+
+
+<div class="card">
+<h2 id="form_title" style="color:gold">Bog‘lanish formasi</h2>
+<form id="contactForm">
+<label id="name_label">Ism:</label>
+<input type="text" id="name" required>
+
+
+<label id="phone_label">Telefon:</label>
+<input type="text" id="phone" required>
+
+
+<label id="msg_label">Xabar:</label>
+<textarea id="message" rows="4" required></textarea>
+
+
+<button type="submit" class="send" id="send_btn">Yuborish</button>
+</form>
+<p id="status" style="margin-top:15px;color:gold;"></p>
+</div>
+</section>
+
+
+<footer>
+© 2025 HalolHisob — Premium xizmat
+</footer>
+
+
+<script>
+const BOT_TOKEN = "AAFw2hqQ5cgFuBanGgnFCchEL6opX3r_E74";
+const CHAT_ID = "-1003236510040";
+
+
+// FORM SEND
+const form = document.getElementById("contactForm");
+const status = document.getElementById("status");
+
+
+form.addEventListener("submit", async (e) => {
+e.preventDefault();
+
+
+let text = `📩 *Yangi so‘rov!*
+
+
+👤 Ism: ${name.value}
+📞 Telefon: ${phone.value}
+💬 Xabar: ${message.value}`;
+
+
+try{
+await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({ chat_id:CHAT_ID, text:text, parse_mode:"Markdown" })
+});
+status.innerHTML = "✔️ Yuborildi! Biz tez orada bog‘lanamiz.";
+form.reset();
+}catch(err){
+status.innerHTML = "❌ Xatolik! Qayta urinib ko‘ring.";
+}
+});
+
+
+// LANGUAGE SYSTEM
+function setLang(lang){
+if(lang === 'uz'){
+title.innerHTML = "HalolHisob Premium";
+about_title.innerHTML = "Biz haqimizda";
+about_text.innerHTML = "HalolHisob — ishonchli va qulay hisob-kitob xizmatlari.";
+form_title.innerHTML = "Bog‘lanish formasi";
+name_label.innerHTML = "Ism:";
+phone_label.innerHTML = "Telefon:";
+msg_label.innerHTML = "Xabar:";
+send_btn.innerHTML = "Yuborish";
+}
+else{
+title.innerHTML = "HalolHisob Премиум";
+about_title.innerHTML = "О нас";
+about_text.innerHTML = "HalolHisob — надёжный и удобный сервис расчётов.";
+form_title.innerHTML = "Контактная форма";
+name_label.innerHTML = "Имя:";
+phone_label.innerHTML = "Телефон:";
+msg_label.innerHTML = "Сообщение:";
+send_btn.innerHTML = "Отправить";
+}
+}
+</script>
+</body>
+</html>
